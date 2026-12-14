@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Super Fancy Hello World — a boilerplate worth stealing</title>
+  <meta name="description" content="Super Fancy Hello World is a ready-to-steal boilerplate for striking sites: twenty-four greetings, five press-proof themes, live weather, a draggable dotted globe, generative ambient sound, and three.js printer's dust. Built by Qaunain Meghjee.">
+  <meta name="author" content="Qaunain Meghjee">
+  <meta name="keywords" content="hello world, boilerplate, template, letterpress, typesetting, three.js, web audio, open-meteo, vanilla javascript">
+  <link rel="author" href="https://github.com/QaunainM/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Super Fancy Hello World">
+  <meta property="og:title" content="Super Fancy Hello World — a boilerplate worth stealing">
+  <meta property="og:description" content="Twenty-four greetings, five press proofs, live weather, a draggable dotted globe, generative sound and particle dust — vanilla HTML/CSS/JS you can lift for your own site. By Qaunain Meghjee.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Super Fancy Hello World — a boilerplate worth stealing">
+  <meta name="twitter:description" content="A letterpress-styled page that says hello in twenty-four languages — weather, globe, dust and generative music included. Built by Qaunain Meghjee.">
+  <meta name="twitter:image" content="https://qaunainm.github.io/Hello-World-Super-Fancy/og-image.png">
+  <meta property="og:image" content="https://qaunainm.github.io/Hello-World-Super-Fancy/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A cream letterpress proof sheet reading Hello, world. in large serif type, with crop marks and credit to Qaunain Meghjee.">
+  <meta property="og:url" content="https://qaunainm.github.io/Hello-World-Super-Fancy/">
+  <link rel="canonical" href="https://qaunainm.github.io/Hello-World-Super-Fancy/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#161514">
+  <link rel="license" href="https://github.com/QaunainM/Hello-World-Super-Fancy/blob/main/LICENSE">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Super Fancy Hello World",
+      "description": "A letterpress-styled hello-world boilerplate with twenty-four languages, five colour proofs, live weather, a draggable dotted globe, generative Web Audio music and three.js particle dust.",
+      "author": {
+        "@type": "Person",
+        "name": "Qaunain Meghjee",
+        "url": "https://github.com/QaunainM/"
+      },
+      "codeRepository": "https://github.com/QaunainM/Hello-World-Super-Fancy"
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP&text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E4%B8%96%E7%95%8C&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC&text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C%E4%B8%AD%E6%96%87&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif&text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%BC%D0%B8%D1%80%21%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif&text=%CE%93%CE%B5%CE%B9%CE%AC%20%CF%83%CE%BF%CF%85%2C%20%CE%BA%CF%8C%CF%83%CE%BC%CE%B5%21%20%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%AC&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari&text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%A6%E0%A5%81%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%BE%21%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR&text=%EC%95%88%EB%85%95%2C%20%EC%84%B8%EC%83%81%21%20%ED%95%9C%EA%B5%AD%EC%96%B4&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian&text=%E1%83%92%E1%83%90%E1%83%9B%E1%83%90%E1%83%A0%E1%83%AF%E1%83%9D%E1%83%91%E1%83%90%2C%20%E1%83%9B%E1%83%A1%E1%83%9D%E1%83%A4%E1%83%9A%E1%83%98%E1%83%9D%21%20%E1%83%A5%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%98&display=swap" rel="stylesheet">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var fromUrl = new URLSearchParams(location.search).get('theme');
+      var saved = fromUrl || localStorage.getItem('hello-theme');
+      var valid = ['light', 'dark', 'blue', 'pink', 'green'];
+      document.documentElement.dataset.theme =
+        valid.indexOf(saved) !== -1 ? saved
+        : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) { /* storage unavailable: default light */ }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="sheet">
+    <span class="trim tl"></span>
+    <span class="trim tr"></span>
+    <span class="trim bl"></span>
+    <span class="trim br"></span>
+
+    <header class="masthead">
+      <p class="masthead-language">
+        <img class="masthead-flag" id="masthead-flag" src="https://flagcdn.com/w40/gb.png" alt="" width="18" height="12" onerror="this.style.display='none'">
+        <span id="masthead-language">English</span>
+      </p>
+      <div class="masthead-side">
+        <div class="masthead-controls">
+          <div class="audio-controls">
+            <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false">Sound off</button>
+            <div class="track-buttons">
+              <button type="button" class="track-toggle" id="track-prev" aria-label="Previous music track (currently Press)" title="Previous music track">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 6v12H5.8V6z"/><path d="M20.5 5.5L13 12l7.5 6.5z"/><path d="M12 5.5L4.5 12 12 18.5z"/></svg>
+              </button>
+              <button type="button" class="track-toggle" id="track-next" aria-label="Next music track (currently Press)" title="Next music track">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5 6.5L3 18.5z"/><path d="M11.5 5.5l7.5 6.5-7.5 6.5z"/><rect x="20.2" y="6" width="2.3" height="12" rx="0.5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="theme-switch" role="group" aria-label="Colour theme">
+            <button type="button" data-theme-option="light" aria-label="Day proof" title="Day proof"></button>
+            <button type="button" data-theme-option="dark" aria-label="Night proof" title="Night proof"></button>
+            <button type="button" data-theme-option="blue" aria-label="Blue proof" title="Blue proof"></button>
+            <button type="button" data-theme-option="pink" aria-label="Pink proof" title="Pink proof"></button>
+            <button type="button" data-theme-option="green" aria-label="Green proof" title="Green proof"></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="stage" aria-live="polite">
+      <h1 class="greeting" id="greeting" data-text="Hello, world.">Hello, world.</h1>
+      <p class="language-name" id="language-name" hidden>
+        <img class="flag" id="language-flag" alt="" width="20" height="14" onerror="this.style.display='none'">
+        <span id="language-name-text"></span>
+      </p>
+      <p class="weather" id="weather" hidden>
+        <span class="weather-icon" id="weather-icon"></span>
+        <span id="weather-temp"></span>
+      </p>
+    </div>
+
+    <footer class="colophon">
+      <div class="source">
+        <p class="label">Set from <span id="software">Python</span></p>
+        <code id="source" dir="ltr">print("Hello, world!")</code>
+        <p class="hint">
+          <span class="hint-line"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> next</span>
+          <span class="hint-line"><kbd>T</kbd> change theme · click word to scatter · <kbd>?</kbd> for help</span>
+        </p>
+      </div>
+      <nav aria-label="Languages">
+        <ul class="tongues" id="tongues"></ul>
+      </nav>
+    </footer>
+
+    <p class="credit">by <a href="https://github.com/QaunainM/" target="_blank" rel="noopener noreferrer">Qaunain Meghjee</a></p>
+  </main>
+
+  <div class="help" id="help" hidden>
+    <div class="help-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <h2 id="help-title">How to use the sheet</h2>
+      <dl class="help-list">
+        <dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt>
+        <dd>Move between languages</dd>
+        <dt><kbd>Space</kbd></dt>
+        <dd>Next language</dd>
+        <dt>Colour dots / <kbd>T</kbd></dt>
+        <dd>Change the proof; your choice is remembered</dd>
+        <dt><kbd>⏮</kbd><kbd>⏭</kbd></dt>
+        <dd>Change the music track</dd>
+        <dt>Sound</dt>
+        <dd>Toggle the generative soundtrack</dd>
+        <dt>Globe</dt>
+        <dd>Drag it to spin the world yourself</dd>
+        <dt>Click the word</dt>
+        <dd>Scatter the letters; they spring back</dd>
+        <dt>Language names</dt>
+        <dd>Jump straight to any language</dd>
+        <dt><kbd>?</kbd></dt>
+        <dd>Open this help — <kbd>Esc</kbd> closes it</dd>
+      </dl>
+      <button type="button" class="help-close" id="help-close">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+  <script src="cursor.js" defer></script>
+  <script src="world.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script type="module" src="scene.js"></script>
+</body>
+</html>

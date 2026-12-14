@@ -1,0 +1,17 @@
+{
+  "name": "Super Fancy Hello World",
+  "short_name": "Hello World",
+  "description": "A letterpress hello world in twenty-four languages.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e9e6da",
+  "theme_color": "#161514",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

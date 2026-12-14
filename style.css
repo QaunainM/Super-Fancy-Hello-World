@@ -1,0 +1,1122 @@
+/* ==========================================================================
+   style.css — the entire look of the page
+   ==========================================================================
+
+   HOW TO EDIT
+
+   • A COLOUR PROOF is one block of variables, e.g. :root[data-theme="green"].
+     Copy a block, rename the theme, change the values. `--paper` is the
+     sheet, `--bed` the surface behind it, `--ink` the type, `--proof` the
+     accent (ghost print, focus rings, active states). Then register the new
+     theme in three other places: a dot button in index.html, the valid list
+     in the inline script at the top of index.html, and a `--sw-dot` colour
+     in the theme-switch rules further down this file.
+
+   • SPACING: --gutter is the margin around the sheet; --pad is the sheet's
+     inner margin. Type sizes use clamp() so they scale with the viewport.
+
+   • ANIMATION: the press ("strike"), misregistered "ghost", caption fade,
+     dot states and the cursor live in their own commented sections below.
+     The `prefers-reduced-motion` block at the end turns them off — add any
+     new animation there too.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bed: #161514;
+  --paper: #e9e6da;
+  --paper-hi: #f1eee4;
+  --ink: #1e1c18;
+  --muted: #6b665a;
+  --proof: #2b3fd9;
+  --rule: rgba(30, 28, 24, 0.3);
+  --gutter: clamp(14px, 3vw, 40px);
+  --pad: clamp(22px, 4vw, 56px);
+  color-scheme: light;
+}
+
+/* The night proof: dark stock, cream ink, lighter proof marks. */
+
+:root[data-theme="dark"] {
+  --bed: #0c0b09;
+  --paper: #191712;
+  --paper-hi: #24211a;
+  --ink: #e8e3d3;
+  --muted: #a29b88;
+  --proof: #98a2ff;
+  --rule: rgba(232, 227, 211, 0.26);
+  color-scheme: dark;
+}
+
+/* Blue: a blueprint exposure, paper-white lines, a warm proof mark. */
+
+:root[data-theme="blue"] {
+  --bed: #071526;
+  --paper: #173a63;
+  --paper-hi: #21507f;
+  --ink: #f2ecd9;
+  --muted: #a9c3de;
+  --proof: #ffd27a;
+  --rule: rgba(242, 236, 217, 0.3);
+  color-scheme: dark;
+}
+
+/* Pink: a rose-stained vellum sheet, oxblood ink, vermilion proof marks. */
+
+:root[data-theme="pink"] {
+  --bed: #3a0f12;
+  --paper: #f1c9be;
+  --paper-hi: #f8dbd2;
+  --ink: #4a1413;
+  --muted: #8c4a44;
+  --proof: #b3261a;
+  --rule: rgba(74, 20, 19, 0.34);
+  color-scheme: light;
+}
+
+/* Green: a pale green sheet, forest ink, deep teal proof marks. */
+
+:root[data-theme="green"] {
+  --bed: #101710;
+  --paper: #dbe6d2;
+  --paper-hi: #e8f0e1;
+  --ink: #1f2d20;
+  --muted: #5b6b57;
+  --proof: #15685f;
+  --rule: rgba(31, 45, 32, 0.3);
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  padding: var(--gutter);
+  background: var(--bed);
+  color: var(--ink);
+  overflow-x: hidden;
+  perspective: 1500px;
+  font-family: "Bodoni Moda", "Noto Serif JP", "Noto Serif SC", "Noto Serif Devanagari", "Noto Serif KR", "Noto Serif Georgian", "Noto Serif Thai", "Noto Serif", "Amiri", "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  font-size: 16px;
+}
+
+/* Text selection takes the current proof's accent colour. */
+::selection {
+  background: var(--proof);
+  color: var(--paper);
+}
+
+/* The sheet */
+
+.sheet {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  margin: auto;
+  min-height: calc(100dvh - var(--gutter) * 2);
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(140% 110% at 20% -10%, var(--paper-hi) 0%, var(--paper) 58%);
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 50px 100px -30px rgba(0, 0, 0, 0.7);
+}
+
+/* While measuring, the sheet must be flat or the projected rect mis-sizes the type. */
+.measuring .sheet {
+  transform: none !important;
+}
+
+.js .sheet {
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(3px);
+}
+
+.js.ready .sheet {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.9s ease;
+}
+
+/* The ink field: printer's dust drifting over the sheet (three.js). */
+
+.ink-field {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.masthead,
+.stage,
+.colophon,
+.credit {
+  position: relative;
+  z-index: 1;
+}
+
+/* The registration-mark cursor (cursor.js). Only shown once it has drawn. */
+
+.custom-cursor,
+.custom-cursor a,
+.custom-cursor button,
+.custom-cursor [role="button"] {
+  cursor: none;
+}
+
+.cursor-ring,
+.cursor-core {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.cursor-ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  opacity: 0;
+}
+
+.cursor-ring.is-hot {
+  border-color: var(--proof);
+}
+
+.cursor-tick {
+  position: absolute;
+  background: var(--ink);
+  transition: background-color 0.2s ease;
+}
+
+.cursor-ring.is-hot .cursor-tick {
+  background: var(--proof);
+}
+
+.cursor-tick.t0,
+.cursor-tick.t2 {
+  left: 50%;
+  width: 1px;
+  height: 4px;
+  margin-left: -0.5px;
+}
+
+.cursor-tick.t1,
+.cursor-tick.t3 {
+  top: 50%;
+  height: 1px;
+  width: 4px;
+  margin-top: -0.5px;
+}
+
+.cursor-tick.t0 { top: -5px; }
+.cursor-tick.t2 { bottom: -5px; }
+.cursor-tick.t1 { right: -5px; }
+.cursor-tick.t3 { left: -5px; }
+
+.cursor-core {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--proof);
+}
+
+@media (pointer: coarse) {
+  .custom-cursor,
+  .cursor-ring,
+  .cursor-core {
+    display: none;
+  }
+}
+
+/* The help overlay (?). Hidden by default; opened from the keyboard. */
+
+.help {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(12, 11, 9, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.help[hidden] {
+  display: none;
+}
+
+.help-card {
+  width: min(460px, 100%);
+  max-height: 86vh;
+  overflow: auto;
+  padding: clamp(20px, 4vw, 34px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.help-card h2 {
+  margin: 0 0 16px;
+  font-size: clamp(20px, 3vw, 27px);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.help-list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 9px 18px;
+  margin: 0 0 22px;
+  font-size: clamp(12px, 1.3vw, 14px);
+}
+
+.help-list dt {
+  text-align: right;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.help-list dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.help-list kbd {
+  font-family: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  font-size: 0.88em;
+  border: 1px solid var(--rule);
+  padding: 1px 5px;
+  border-bottom-width: 2px;
+  margin: 0 1px;
+}
+
+.help-close {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font: inherit;
+  font-style: italic;
+  color: var(--ink);
+  cursor: pointer;
+  border-bottom: 1px solid var(--proof);
+}
+
+.help-close:hover {
+  color: var(--proof);
+}
+
+.help-close:focus-visible {
+  outline: 2px solid var(--proof);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .help {
+    padding: 10px;
+  }
+
+  .help-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px 0;
+  }
+
+  .help-list dt {
+    text-align: left;
+    margin-top: 10px;
+    white-space: normal;
+  }
+
+  .help-list dd {
+    margin-bottom: 4px;
+  }
+}
+
+/* Trim marks */
+
+.trim {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.trim::before,
+.trim::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+  opacity: 0.4;
+}
+
+.trim::before {
+  width: 100%;
+  height: 1px;
+}
+
+.trim::after {
+  width: 1px;
+  height: 100%;
+}
+
+.trim.tl { top: 16px; left: 16px; }
+.trim.tr { top: 16px; right: 16px; }
+.trim.bl { bottom: 16px; left: 16px; }
+.trim.br { bottom: 16px; right: 16px; }
+
+.trim.tr::before, .trim.tr::after { right: 0; }
+.trim.bl::before, .trim.bl::after { bottom: 0; }
+.trim.br::before, .trim.br::after { bottom: 0; right: 0; }
+
+/* Masthead */
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 28px;
+  font-size: clamp(11px, 1.1vw, 13px);
+}
+
+.masthead p {
+  margin: 0;
+}
+
+.masthead-language {
+  font-style: italic;
+}
+
+.masthead-language span {
+  font-variant-numeric: lining-nums;
+}
+
+.masthead-language .masthead-flag {
+  display: inline-block;
+  width: 1.4em;
+  height: auto;
+  vertical-align: -0.15em;
+  margin-right: 0.5em;
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.masthead-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.masthead-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 20px;
+}
+
+.music-toggle {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font: inherit;
+  font-style: italic;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.music-toggle:hover {
+  color: var(--ink);
+}
+
+.music-toggle[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--proof);
+}
+
+.music-toggle:focus-visible {
+  outline: 2px solid var(--proof);
+  outline-offset: 3px;
+}
+
+.audio-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+/* MP3-player style next-track triangle, sitting under the Sound toggle. */
+
+.track-buttons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.track-toggle {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  color: var(--ink);
+  opacity: 0.8;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.track-toggle:hover {
+  opacity: 1;
+  color: var(--proof);
+}
+
+.track-toggle:focus-visible {
+  outline: 2px solid var(--proof);
+  outline-offset: 3px;
+}
+
+.track-toggle svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.theme-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Each option is a bare dot in that proof's own paper colour, ringed in
+   the current theme's ink so it never vanishes against its own proof. */
+
+.theme-switch button[data-theme-option="light"] {
+  --sw-dot: #e9e6da;
+}
+
+.theme-switch button[data-theme-option="dark"] {
+  --sw-dot: #191712;
+}
+
+.theme-switch button[data-theme-option="blue"] {
+  --sw-dot: #173a63;
+}
+
+.theme-switch button[data-theme-option="pink"] {
+  --sw-dot: #f1c9be;
+}
+
+.theme-switch button[data-theme-option="green"] {
+  --sw-dot: #dbe6d2;
+}
+
+.theme-switch button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.theme-switch button::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sw-dot);
+  box-shadow: 0 0 0 2px var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.theme-switch button:hover::before {
+  transform: scale(1.15);
+}
+
+.theme-switch button[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 2.5px var(--proof);
+  transform: scale(1.08);
+}
+
+.theme-switch button:focus-visible {
+  outline: 2px solid var(--proof);
+  outline-offset: 1px;
+}
+
+/* The greeting */
+
+.stage {
+  flex: 1;
+  min-width: 0;
+  z-index: 3; /* the warp/letter text must sit above masthead & colophon */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.4vh, 26px);
+  padding: clamp(28px, 7vh, 80px) 0;
+}
+
+/* Letters are positioned absolutely at their measured advances (script.js),
+   so they can move independently without disturbing the word's spacing. */
+.greeting .letter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  will-change: transform;
+}
+
+.greeting .letter-ghost {
+  visibility: hidden;
+}
+
+/* Joining scripts (Arabic, Farsi…) are drawn on a canvas instead, so their
+   shaped letterforms can ripple near the pointer without being split. */
+.greeting.warp-text {
+  color: transparent;
+  position: relative;
+  z-index: 5;
+}
+
+.greeting.warp-text::before {
+  visibility: hidden;
+}
+
+.warp-field {
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  width: calc(100% + 60px);
+  height: calc(100% + 60px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.greeting {
+  position: relative;
+  margin: 0;
+  max-width: 100%;
+  font-size: clamp(2.75rem, 10.5vw, 10rem);
+  font-weight: 500;
+  line-height: 0.97;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-wrap: balance;
+  transform-origin: 50% 60%;
+}
+
+/* A quiet caption naming the language, set directly beneath the greeting. */
+
+.language-name {
+  margin: 0;
+  max-width: 100%;
+  text-align: center;
+  font-size: clamp(14px, 1.7vw, 18px);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.language-name .flag {
+  display: inline-block;
+  width: 1.8em;
+  height: auto;
+  vertical-align: -0.12em;
+  margin-right: 0.55em;
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+/* Current weather under the caption: icon plus degrees, same quiet voice. */
+
+.weather {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  margin: 0;
+  font-size: clamp(12px, 1.3vw, 14px);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  opacity: 1;
+  pointer-events: none;
+}
+
+.weather-icon {
+  display: inline-flex;
+}
+
+.weather-icon svg {
+  width: 1.8em;
+  height: 1.8em;
+}
+
+.language-name:not([hidden]) {
+  animation: nameIn 0.45s ease both;
+}
+
+@keyframes nameIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 0.85;
+    transform: none;
+  }
+}
+
+/* The misregistered ghost of the plate */
+
+.greeting::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: var(--proof);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.greeting.bump {
+  /* backwards, not both: once the strike ends the inline pointer-lean
+     transform must be able to take over again. */
+  animation: strike 560ms cubic-bezier(0.16, 0.84, 0.3, 1) backwards;
+}
+
+.greeting.bump::before {
+  animation: ghost 640ms ease-out both;
+}
+
+@keyframes strike {
+  0% {
+    opacity: 0.25;
+    filter: blur(6px);
+    transform: scale(1.045);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes ghost {
+  0% {
+    opacity: 0.3;
+    transform: translate(-5px, 3px);
+  }
+  55% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+/* Colophon */
+
+.colophon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px clamp(24px, 5vw, 64px);
+  align-items: start;
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(14px, 2vw, 22px);
+  font-size: clamp(12px, 1.1vw, 14px);
+}
+
+.source p {
+  margin: 0;
+}
+
+.source .label {
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.source code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  font-family: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  font-size: 0.92em;
+  white-space: pre;
+}
+
+.hint {
+  margin: 0;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.source .hint {
+  margin-top: 14px;
+}
+
+.hint-line {
+  display: block;
+}
+
+.hint-line + .hint-line {
+  margin-top: 4px;
+}
+
+.hint kbd {
+  font-family: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  font-style: normal;
+  font-size: 0.82em;
+  border: 1px solid var(--rule);
+  padding: 1px 6px;
+  border-bottom-width: 2px;
+  margin-right: 2px;
+}
+
+.tongues {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 7px clamp(12px, 1.8vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tongues button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font: inherit;
+  font-style: italic;
+  font-size: 0.95em;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.tongues button:hover {
+  color: var(--ink);
+}
+
+.tongues button:focus-visible {
+  outline: 2px solid var(--proof);
+  outline-offset: 3px;
+}
+
+.tongues button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--proof);
+}
+
+/* Credit */
+
+.credit {
+  margin: clamp(16px, 2.4vw, 26px) 0 0;
+  text-align: center;
+  font-size: clamp(11px, 1.1vw, 13px);
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.credit a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.credit a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--proof);
+}
+
+.credit a:focus-visible {
+  outline: 2px solid var(--proof);
+  outline-offset: 3px;
+}
+
+/* Small screens */
+
+@media (max-width: 720px) {
+  .masthead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .masthead-side {
+    align-items: flex-start;
+  }
+
+  .masthead-controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .audio-controls {
+    align-items: flex-start;
+  }
+
+  .theme-switch {
+    gap: 4px 12px;
+  }
+
+  .theme-switch button {
+    gap: 0.4em;
+  }
+
+  .theme-switch button::before {
+    width: 0.95em;
+    height: 0.95em;
+  }
+
+  .colophon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tongues {
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+  }
+
+  /* Portrait phones: let the word sit lower with more air beneath, and give
+     the hint + language list extra room so the globe stays clear of them. */
+  @media (orientation: portrait) {
+    .stage {
+      padding: clamp(64px, 16vh, 190px) 0 clamp(20px, 4vh, 44px);
+    }
+
+    .source .hint {
+      margin-top: 20px;
+    }
+
+    .colophon {
+      row-gap: 18px;
+    }
+  }
+}
+
+/* Short landscape screens: tighten everything so the word still leads. */
+
+@media (orientation: landscape) and (max-height: 560px) {
+  :root {
+    --gutter: 8px;
+    --pad: clamp(12px, 2.5vw, 22px);
+  }
+
+  .masthead {
+    font-size: 10px;
+  }
+
+  .stage {
+    padding: clamp(6px, 2.5vh, 20px) 0;
+    gap: 4px 16px;
+  }
+
+  .greeting {
+    font-size: clamp(1.9rem, 17vh, 4.4rem);
+  }
+
+  .language-name,
+  .weather {
+    font-size: clamp(10px, 1.6vh, 12px);
+  }
+
+  .colophon {
+    padding-top: 8px;
+    gap: 6px 22px;
+    font-size: clamp(10px, 1.7vh, 12px);
+  }
+
+  .tongues {
+    gap: 2px 12px;
+  }
+
+  .credit {
+    margin-top: 8px;
+    font-size: 10px;
+  }
+
+  .theme-switch {
+    gap: 4px 10px;
+  }
+}
+
+/* Motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .js .sheet {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .js.ready .sheet {
+    transition: none;
+  }
+
+  .greeting.bump,
+  .greeting.bump::before {
+    animation: none;
+  }
+
+  .language-name:not([hidden]) {
+    animation: none;
+  }
+}
+
+/* Scrollbar in the proof's palette */
+
+html {
+  scrollbar-color: var(--muted) var(--bed);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bed);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border: 3px solid var(--bed);
+  border-radius: 6px;
+}
+
+/* Print: the sheet becomes a clean proof on white */
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    display: block !important;
+    padding: 0 !important;
+    background: #fff !important;
+    perspective: none !important;
+    overflow: visible !important;
+  }
+
+  .sheet {
+    transform: none !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .ink-field,
+  .warp-field,
+  .trim,
+  .help,
+  .cursor-ring,
+  .cursor-core,
+  .masthead-controls {
+    display: none !important;
+  }
+
+  .greeting,
+  .greeting.warp-text,
+  .language-name,
+  .weather,
+  .source,
+  .tongues,
+  .hint,
+  .credit,
+  .masthead-language {
+    color: #000 !important;
+    opacity: 1 !important;
+  }
+
+  .greeting {
+    font-size: 56pt !important;
+    margin: 18mm 0 4mm !important;
+  }
+
+  .greeting .letter {
+    position: static !important;
+    display: inline !important;
+    transform: none !important;
+    margin-right: 0 !important;
+  }
+
+  .greeting .letter-ghost {
+    display: none !important;
+  }
+
+  .greeting::before {
+    display: none !important;
+  }
+
+  .colophon {
+    border-top-color: #000;
+  }
+
+  .tongues button[aria-pressed="true"] {
+    border-bottom-color: #000;
+    color: #000 !important;
+  }
+
+  .hint kbd,
+  .credit a {
+    border-color: #000;
+  }
+}
