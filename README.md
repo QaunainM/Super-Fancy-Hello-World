@@ -10,7 +10,7 @@ weather and synthesised Web Audio in a single sheet ready to fork and adapt.
 The colours, timing, globe, weather, sound and particles are already in place
 and can be adapted to another project.
 
-**[View Live Demo →](https://qaunainm.github.io/Hello-World-Super-Fancy/)**
+**[View Live Demo →](https://qaunainm.github.io/Super-Fancy-Hello-World/)**
 
 ![Super Fancy Hello World on the Blue proof](docs/screenshot.jpg)
 
@@ -103,8 +103,8 @@ data over HTTP/HTTPS, serve the directory locally rather than opening
 `index.html` directly via `file://`:
 
 ```bash
-git clone https://github.com/QaunainM/Hello-World-Super-Fancy.git
-cd Hello-World-Super-Fancy
+git clone https://github.com/QaunainM/Super-Fancy-Hello-World.git
+cd Super-Fancy-Hello-World
 python -m http.server 4173
 ```
 

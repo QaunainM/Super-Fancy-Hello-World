@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qaunainm.github.io/Hello-World-Super-Fancy/sitemap.xml
+Sitemap: https://qaunainm.github.io/Super-Fancy-Hello-World/sitemap.xml
