@@ -183,5 +183,6 @@ required.
 * **Data:** Country outlines from [Natural Earth](https://www.naturalearthdata.com/)
   (public domain); live weather from [Open-Meteo](https://open-meteo.com/).
 * **Licence:** [MIT](LICENSE) — use, modify, redistribute and sell freely with
-  the copyright notice preserved. Attribution is optional, though a link back to
-  [github.com/QaunainM](https://github.com/QaunainM) is always appreciated.
+  the copyright notice preserved.
+  * Attribution is optional, though a link back to
+    [github.com/QaunainM](https://github.com/QaunainM) is always appreciated.
