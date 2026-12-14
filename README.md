@@ -64,6 +64,38 @@ and can be adapted to another project.
 
 ---
 
+## Languages
+
+The proof cycles through all 24 languages, each paired with a genuine one-line
+`hello, world` in a different programming language:
+
+| Language | Greeting | Hello world in |
+| --- | --- | --- |
+| English | Hello, world. | Python |
+| French · Français | Bonjour, le monde. | Ruby |
+| German · Deutsch | Hallo, Welt! | Rust |
+| Spanish · Español | ¡Hola, mundo! | Perl |
+| Italian · Italiano | Ciao, mondo! | C |
+| Portuguese · Português | Olá, mundo! | Go |
+| Japanese · 日本語 | こんにちは世界 | Java |
+| Welsh · Cymraeg | Helo, byd! | Elixir |
+| Arabic · العربية | مرحبا بالعالم | PHP |
+| Farsi · فارسی | سلام دنیا | Swift |
+| Chinese · 中文 | 你好，世界 | Kotlin |
+| Russian · Русский | Привет, мир! | C# |
+| Turkish · Türkçe | Merhaba, dünya! | TypeScript |
+| Hindi · हिन्दी | नमस्ते, दुनिया! | Dart |
+| Korean · 한국어 | 안녕, 세상! | Scala |
+| Vietnamese · Tiếng Việt | Xin chào, thế giới! | Lua |
+| Georgian · ქართული | გამარჯობა, მსოფლიო! | Crystal |
+| Thai · ไทย | สวัสดีชาวโลก | Julia |
+| Swedish · Svenska | Hej, världen! | Groovy |
+| Icelandic · Íslenska | Halló, heimur! | Fortran |
+| Greek · Ελληνικά | Γειά σου, κόσμε! | Nim |
+| Swahili · Kiswahili | Habari, dunia! | Racket |
+| Dutch · Nederlands | Hallo, wereld! | OCaml |
+| Indonesian · Bahasa Indonesia | Halo, dunia! | Erlang |
+
 ## Quick Start
 
 Because the project loads Three.js, Google Fonts, flag assets and Open-Meteo
