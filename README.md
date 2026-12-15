@@ -57,9 +57,13 @@ and can be adapted to another project.
 * **Keyboard & Deep Linking:** Full keyboard navigation (`Arrows`, `WASD`,
   `Space`, `T`, and `?` for the shortcut overlay) plus URL state syncing
   (`?lang=ja&theme=blue`).
-* **Print & PWA Ready:** Includes a dedicated `@media print` stylesheet
-  (turning the page into a clean black-on-white proof sheet on `Ctrl+P`), a web
-  manifest, a network-first offline service worker, and custom
+* **Installable Web App (PWA):** Ships a web app manifest and a service worker,
+  so the site can be installed to the desktop or home screen and launched in its
+  own standalone window. The network-first service worker caches the app shell
+  for offline use while external fonts, Three.js, flags and weather stay
+  network-driven.
+* **Print & Polish:** Includes a dedicated `@media print` stylesheet (turning
+  the page into a clean black-on-white proof sheet on `Ctrl+P`), custom
   registration-mark cursors and favicons.
 
 ---
@@ -87,6 +91,17 @@ python -m http.server 4173
 
 Open `http://localhost:4173` in your browser. No `npm install` or build step
 required.
+
+## Install as an App
+
+Super Fancy Hello World is an installable Progressive Web App. Open the
+[live demo](https://qaunainm.github.io/Super-Fancy-Hello-World/) in Chrome or
+Edge and click the install icon in the address bar, or choose **Add to Home
+Screen** on Android or iOS. It launches in its own standalone window with the
+proof-sheet icon, remembers your saved proof and sound settings, and the
+network-first service worker keeps the app shell available offline. Install
+requires HTTPS or localhost, which the GitHub Pages site and the Quick Start
+server both provide.
 
 ## Project Structure
 
